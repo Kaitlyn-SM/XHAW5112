@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empowering the Nation - Skills Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-secondary: #FFD700;
+            --gold-light: #F7EF8A;
+            --gold-dark: #B8860B;
+            --dark-bg: #0A0A0A;
+            --dark-card: #1A1A1A;
+            --text-light: #F5F5F5;
+            --text-gray: #AAAAAA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--gold-primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            cursor: pointer;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, rgba(10, 10, 10, 0.9) 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .hero h1 .gold-text,
+        .hero h1 .white-text {
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .founder-info {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 2rem;
+        }
+
+        .founder-info h3 {
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .courses-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .course-tab {
+            padding: 1rem 2rem;
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .course-tab.active {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--dark-bg);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-duration {
+            color: var(--gold-secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .course-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .select-course-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .select-course-btn:hover, .select-course-btn.selected {
+            background: var(--gold-primary);
+            color: var(--dark-bg);
+        }
+
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .selected-courses {
+            margin-bottom: 2rem;
+        }
+
+        .selected-course-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .remove-course {
+            background: transparent;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .price-breakdown {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .price-row.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            border-bottom: none;
+            margin-top: 1rem;
+        }
+
+        .discount-info {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(68, 255, 68, 0.1);
+            border: 1px solid #44ff44;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #44ff44;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .location-card {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .location-card h3 {
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .location-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-gray);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+            z-index: 1001;
+            transition: width 0.1s;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Sparkle Background */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            background-color: var(--gold-primary);
+            border-radius: 50%;
+            animation: sparkle-animation 5s infinite;
+        }
+
+        @keyframes sparkle-animation {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            75% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-container,
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <!-- Sparkle Background -->
+    <div class="sparkles"></div>
+
+    <nav class="navbar">
+        <div class="logo"><img src="_images/logo.png" alt="Empowering the Nation Logo" style="height: 120px;"></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#calculator">Calculate Fees</a>
+            <a href="#contact">Contact</a>
+            <a href="#locations">Locations</a>
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <h1 class="fade-in"><span class="gold-text">Empowering</span> <span class="white-text">the Nation</span></h1>
+        <p class="fade-in">Building skills, creating opportunities, transforming lives</p>
+        <button class="cta-button fade-in" onclick="document.getElementById('courses').scrollIntoView({behavior: 'smooth'})">VIEW COURSES</button>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title fade-in">About Us</h2>
+        <div class="about-content">
+            <p class="fade-in">Empowering the Nation is a Johannesburg-based SME dedicated to training domestic workers and gardeners. We believe in providing quality education that transforms lives and creates new opportunities.</p>
+            <p class="fade-in">Our mission is to help individuals develop valuable skills that increase their employability, enable them to earn higher wages, and provide pathways to start their own small businesses.</p>
+            
+            <div class="founder-info fade-in">
+                <h3>Founded by Precious Radebe</h3>
+                <p>With a passion for community empowerment and over a decade of experience in skills training, Precious Radebe established Empowering the Nation to make a real difference in the lives of domestic workers and gardeners across Johannesburg.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses">
+        <h2 class="section-title fade-in">Our Courses</h2>
+        
+        <div class="courses-tabs">
+            <div class="course-tab active" onclick="filterCourses('all')">All Courses</div>
+            <div class="course-tab" onclick="filterCourses('six-month')">Six Month Courses</div>
+            <div class="course-tab" onclick="filterCourses('six-week', event)">Six Week Courses</div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+            <div class="course-card fade-in" data-type="six-month">
+                <i class="fas fa-heartbeat course-icon"></i>
+                <h3>First Aid</h3>
+                <div class="course-duration">6 Months</div>
+                <div class="course-price">R1,500</div>
+                <p>Learn essential first aid skills to provide emergency assistance and respond effectively to injuries and medical emergencies.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'First Aid', 1500)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-month">
+                <i class="fas fa-cut course-icon"></i>
+                <h3>Sewing</h3>
+                <div class="course-duration">6 Months</div>
+                <div class="course-price">R1,500</div>
+                <p>Master sewing techniques, garment alterations, and repairs. Create beautiful clothing and textile products.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Sewing', 1500)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-month">
+                <i class="fas fa-seedling course-icon"></i>
+                <h3>Landscaping</h3>
+                <div class="course-duration">6 Months</div>
+                <div class="course-price">R1,500</div>
+                <p>Design and maintain beautiful outdoor spaces. Learn plant care, garden design, and landscape maintenance.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Landscaping', 1500)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-month">
+                <i class="fas fa-users course-icon"></i>
+                <h3>Life Skills</h3>
+                <div class="course-duration">6 Months</div>
+                <div class="course-price">R1,500</div>
+                <p>Develop essential life skills including communication, financial literacy, and personal development.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Life Skills', 1500)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-week">
+                <i class="fas fa-baby course-icon"></i>
+                <h3>Child Minding</h3>
+                <div class="course-duration">6 Weeks</div>
+                <div class="course-price">R750</div>
+                <p>Learn professional childcare skills, child development basics, safety practices, and nurturing techniques.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Child Minding', 750)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-week">
+                <i class="fas fa-utensils course-icon"></i>
+                <h3>Cooking</h3>
+                <div class="course-duration">6 Weeks</div>
+                <div class="course-price">R750</div>
+                <p>Master culinary techniques, meal preparation, nutrition basics, and food safety standards.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Cooking', 750)">Select Course</button>
+            </div>
+
+            <div class="course-card fade-in" data-type="six-week">
+                <i class="fas fa-leaf course-icon"></i>
+                <h3>Garden Maintenance</h3>
+                <div class="course-duration">6 Weeks</div>
+                <div class="course-price">R750</div>
+                <p>Learn practical garden care, plant maintenance, pest control, and seasonal gardening techniques.</p>
+                <button class="select-course-btn" onclick="toggleCourse(this, 'Garden Maintenance', 750)">Select Course</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="calculator">
+        <h2 class="section-title fade-in">Calculate Your Total Fees</h2>
+        <div class="calculator-container fade-in">
+            <h3 style="color: var(--gold-primary); margin-bottom: 1.5rem;">Selected Courses</h3>
+            
+            <div class="selected-courses" id="selectedCourses">
+                <p style="color: var(--text-gray); text-align: center;">No courses selected yet. Select courses above to calculate fees.</p>
+            </div>
+
+            <div class="price-breakdown" id="priceBreakdown" style="display: none;">
+                <div class="price-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R0</span>
+                </div>
+                <div class="price-row">
+                    <span>Discount (<span id="discountPercent">0</span>%):</span>
+                    <span id="discount">R0</span>
+                </div>
+                <div class="price-row">
+                    <span>After Discount:</span>
+                    <span id="afterDiscount">R0</span>
+                </div>
+                <div class="price-row">
+                    <span>VAT (15%):</span>
+                    <span id="vat">R0</span>
+                </div>
+                <div class="price-row total">
+                    <span>TOTAL:</span>
+                    <span id="total">R0</span>
+                </div>
+
+                <div class="discount-info" id="discountInfo"></div>
+            </div>
+
+            <button class="cta-button" style="width: 100%; margin-top: 2rem; opacity: 1;" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                REQUEST QUOTE
+            </button>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title fade-in">Contact Us</h2>
+        <div class="contact-form fade-in">
+            <div id="successMessage" class="success-message" style="display: none;">
+                Thank you! We'll contact you shortly to discuss your course selection.
+            </div>
+
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedCoursesInput">Selected Courses</label>
+                    <textarea id="selectedCoursesInput" name="courses" readonly></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" name="message" placeholder="Tell us more about your needs..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">SUBMIT REQUEST</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title fade-in">Success Stories</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">After completing the Cooking course, I started my own catering business. I now have three employees and cater for corporate events. Empowering the Nation changed my life!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">T</div>
+                    <div class="author-info"><img src="_images/Thandi Mokoena.jpg" alt="Thandi Mokoena" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Thandi Mokoena</h4>
+                        <p>Cooking Course Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">The Landscaping and Garden Maintenance courses gave me skills I never knew I had. I now manage gardens for five different clients and earn three times what I used to make.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info"><img src="_images/Sipho Ndlovu.jpg" alt="Sipho Ndlovu" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Sipho Ndlovu</h4>
+                        <p>Landscaping Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">The Child Minding course was professional and thorough. I'm now a registered childminder with excellent references. Thank you for believing in me!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">N</div>
+                    <div class="author-info"><img src="_images/Nomsa Khumalo.jpg" alt="Nomsa Khumalo" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Nomsa Khumalo</h4>
+                        <p>Child Minding Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">I learned Sewing here and now make custom clothing for weddings and special events. The instructors were patient and supportive throughout.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">L</div>
+                    <div class="author-info"><img src="_images/Lerato Mabaso.jpg" alt="Lerato Mabaso" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Lerato Mabaso</h4>
+                        <p>Sewing Course Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">The First Aid course gave me confidence to handle emergencies. I'm now employed by a private security company as their in-house first aider. Best decision ever!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div class="author-info"><img src="_images/Michael Dlamini.jpg" alt="Michael Dlamini" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Michael Dlamini</h4>
+                        <p>First Aid Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">Life Skills taught me how to manage money and communicate professionally. I now run a small cleaning business with proper contracts and invoicing. Thank you!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">P</div>
+                    <div class="author-info"><img src="_images/Pretty Mahlangu.jpg" alt="Pretty Mahlangu" style="width: 50px; height: 50px; border-radius: 50%;">
+                        <h4>Pretty Mahlangu</h4>
+                        <p>Life Skills Graduate</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="locations">
+        <h2 class="section-title fade-in">Our Locations</h2>
+        <div class="locations-grid">
+            <div class="location-card fade-in">
+                <h3>Johannesburg Central Office</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>123 Commissioner Street, Johannesburg CBD, 2001</p>
+                <p><i class="fas fa-phone" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>+27 11 123 4567</p>
+                <p><i class="fas fa-envelope" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>central@empoweringthenation.co.za</p>
+            </div>
+
+            <div class="location-card fade-in">
+                <h3>Soweto Training Center</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>456 Vilakazi Street, Orlando West, Soweto, 1804</p>
+                <p><i class="fas fa-phone" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>+27 11 987 6543</p>
+                <p><i class="fas fa-envelope" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>soweto@empoweringthenation.co.za</p>
+            </div>
+
+            <div class="location-card fade-in">
+                <h3>Sandton Branch</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>789 Rivonia Road, Sandton, 2196</p>
+                <p><i class="fas fa-phone" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>+27 11 456 7890</p>
+                <p><i class="fas fa-envelope" style="color: var(--gold-primary); margin-right: 0.5rem;"></i>sandton@empoweringthenation.co.za</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Empowering the Nation. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Founded by Precious Radebe | Johannesburg, South Africa</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to('.hero h1', { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+        gsap.to('.hero p', { opacity: 1, y: 0, duration: 1, delay: 0.8 });
+        gsap.to('.cta-button', { opacity: 1, y: 0, duration: 1, delay: 1.1 });
+
+        window.addEventListener('scroll', () => {
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset;
+            const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+            document.querySelector('.scroll-progress').style.width = scrollPercent + '%';
+        });
+
+        gsap.utils.toArray('.fade-in').forEach(el => {
+            gsap.fromTo(el, 
+                { opacity: 0, y: 50 },
+                { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        let selectedCourses = [];
+
+        function toggleCourse(btn, courseName, price) {
+            const index = selectedCourses.findIndex(c => c.name === courseName);
+            
+            if (index > -1) {
+                selectedCourses.splice(index, 1);
+                btn.classList.remove('selected');
+                btn.textContent = 'Select Course';
+            } else {
+                selectedCourses.push({ name: courseName, price: price });
+                btn.classList.add('selected');
+                btn.textContent = 'Selected';
+            }
+            
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const selectedDiv = document.getElementById('selectedCourses');
+            const priceBreakdown = document.getElementById('priceBreakdown');
+            
+            if (selectedCourses.length === 0) {
+                selectedDiv.innerHTML = '<p style="color: var(--text-gray); text-align: center;">No courses selected yet. Select courses above to calculate fees.</p>';
+                priceBreakdown.style.display = 'none';
+                document.getElementById('selectedCoursesInput').value = '';
+                return;
+            }
+            
+            let html = '';
+            selectedCourses.forEach(course => {
+                html += `
+                    <div class="selected-course-item">
+                        <span>${course.name} - R${course.price}</span>
+                        <button class="remove-course" onclick="removeCourse('${course.name}')" type="button">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            selectedDiv.innerHTML = html;
+            
+            const subtotal = selectedCourses.reduce((sum, course) => sum + course.price, 0);
+            
+            let discountPercent = 0;
+            if (selectedCourses.length >= 6) {
+                discountPercent = 15;
+            } else if (selectedCourses.length >= 4) {
+                discountPercent = 10;
+            } else if (selectedCourses.length >= 2) {
+                discountPercent = 5;
+            }
+            
+            const discountAmount = subtotal * (discountPercent / 100);
+            const afterDiscount = subtotal - discountAmount;
+            const vatAmount = afterDiscount * 0.15;
+            const total = afterDiscount + vatAmount;
+            
+            document.getElementById('subtotal').textContent = 'R' + subtotal.toFixed(2);
+            document.getElementById('discountPercent').textContent = discountPercent;
+            document.getElementById('discount').textContent = '-R' + discountAmount.toFixed(2);
+            document.getElementById('afterDiscount').textContent = 'R' + afterDiscount.toFixed(2);
+            document.getElementById('vat').textContent = 'R' + vatAmount.toFixed(2);
+            document.getElementById('total').textContent = 'R' + total.toFixed(2);
+            
+            let discountMsg = '';
+            if (discountPercent > 0) {
+                discountMsg = `You're saving ${discountPercent}% on your course selection!`;
+            }
+            if (selectedCourses.length === 1) {
+                discountMsg = 'Select 2 or more courses to get a discount!';
+            } else if (selectedCourses.length === 3) {
+                discountMsg += ' Select 1 more course to get 10% off!';
+            } else if (selectedCourses.length === 5) {
+                discountMsg += ' Select 1 more course to get 15% off!';
+            }
+            
+            document.getElementById('discountInfo').textContent = discountMsg;
+            priceBreakdown.style.display = 'block';
+            
+            const coursesList = selectedCourses.map(c => `${c.name} (R${c.price})`).join('\n');
+            document.getElementById('selectedCoursesInput').value = coursesList + `\n\nTotal: R${total.toFixed(2)}`;
+        }
+
+        function removeCourse(courseName) {
+            const btn = Array.from(document.querySelectorAll('.select-course-btn'))
+                .find(b => b.textContent === 'Selected' && 
+                      b.parentElement.querySelector('h3').textContent === courseName);
+            if (btn) {
+                btn.classList.remove('selected');
+                btn.textContent = 'Select Course';
+            }
+            selectedCourses = selectedCourses.filter(c => c.name !== courseName);
+            updateCalculator();
+        }
+
+        function filterCourses(type, event) {
+            const tabs = document.querySelectorAll('.course-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            if (event) event.currentTarget.classList.add('active');
+            
+            const cards = document.querySelectorAll('.course-card');
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            let isValid = true;
+            
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('phoneError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            
+            if (name.length < 2 || !/^[a-zA-Z\s]+$/.test(name)) {
+                document.getElementById('nameError').textContent = 'Please enter a valid name (letters only)';
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!/^\+?[\d\s\-()]+$/.test(phone) || phone.length < 10) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('contactForm').reset();
+                selectedCourses = [];
+                updateCalculator();
+                
+                document.querySelectorAll('.select-course-btn.selected').forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.textContent = 'Select Course';
+                });
+                
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+            
+            return false;
+        }
+    </script>
+
+    <script>
+        // Sparkle background effect
+        function createSparkles() {
+            const sparklesContainer = document.querySelector('.sparkles');
+            if (!sparklesContainer) return;
+            const sparkleCount = 50;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                const size = Math.random() * 3 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${posX}%`;
+                sparkle.style.top = `${posY}%`;
+                sparkle.style.animationDelay = `${delay}s`;
+                
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+    </script>
+</body>
+</html>
